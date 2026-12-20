@@ -81,14 +81,24 @@ class PythonQuestions:
     # 8. Find the second-largest distinct number
     def second_largest(self, numbers: list):
         """Find the second-largest distinct value using a loop."""
+
+        if not numbers:
+            raise ValueError("List cannot be empty.")
+
         largest = numbers[0]
         second = None
+
         for number in numbers[1:]:
             if number > largest:
-                second = largest
-                largest = number
+               second = largest
+               largest = number
+
             elif number != largest and (second is None or number > second):
-                second = number
+               second = number
+
+        if second is None:
+           raise ValueError("Second-largest distinct number does not exist.")
+
         return second
 
     # 9. Calculate the sum of digits of a given integer.
@@ -358,10 +368,13 @@ class PythonQuestions:
     # 31. Sum squares of first n natural numbers
     def sum_squares(self, n: int) -> int:
         """Function to return sum of squares of natural numbers from 1 to n."""
-        if not isinstance(n, int):
-            raise TypeError("n must be an integer")
+
+        if isinstance(n, bool) or not isinstance(n, int):
+            raise TypeError("n must be an integer, not a boolean.")
+
         if n < 1:
-            raise ValueError("n must be positive number")
+            raise ValueError("n must be a positive number.")
+
         total = n * (n + 1) * (2 * n + 1) // 6
         return total
 
@@ -511,16 +524,24 @@ class PythonQuestions:
             return 0
         return abs(a * b) // self.gcd(a, b)
 
-    # 43. Convert a given binary number into its decimal equivalent.
+   # 43. Convert a given binary number into its decimal equivalent.
     def binary_to_decimal(self, binary: str) -> int:
         """Convert a binary string into its decimal integer value."""
+
+        if not binary:
+             raise ValueError("Binary number cannot be empty.")
+
+        if any(digit not in "01" for digit in binary):
+            raise ValueError("Invalid binary number. Only 0 and 1 are allowed.")
+
         decimal = 0
         power = 0
-        for digit in binary[::-1]:
-            decimal += int(digit) * (2 ** power)
-            power += 1
-        return decimal
 
+        for digit in binary[::-1]:
+           decimal += int(digit) * (2 ** power)
+           power += 1
+
+        return decimal
     # 44. Swap two numbers without using a third variable.
     def swap(self, a: int, b: int) -> tuple:
         """Return two values in swapped order."""
@@ -624,9 +645,8 @@ class Queue:
         if self.is_empty():
             print("Queue is empty")
         else:
-            remove=self.queue.pop()
+            remove=self.queue.pop(0)
             print(f"{remove} is dequeue. Queue is {self.queue}")
-
     def peek(self):
         """Display the front item without removing it."""
         if self.is_empty():
@@ -719,7 +739,7 @@ def main() -> None:
         30: lambda: obj.missing_number([int(x) for x in input("Enter numbers from 1..n with one missing: ").split()]),
         31: lambda: obj.sum_squares(int(input("Enter n: "))),
         32: lambda: obj.reverse_integer(int(input("Enter an integer: "))),
-        33: lambda: obj.stack_operations([("push", x) for x in input("Enter initial stack values separated by spaces: ").split()] + [("peek",)]),
+        33: lambda: obj.stack_operations( [("push", x) for x in input("Enter initial stack values separated by spaces: ").split()] + [("peek",), ("pop",), ("peek",), ("is_empty",)]),
         34: lambda: obj.longest_word(input("Enter a sentence: ")),
         35: lambda: obj.is_power_of_two(int(input("Enter an integer: "))),
         36: lambda: obj.flatten_list(ast.literal_eval(input("Enter a nested list, e.g. [1, [2, 3]]: "))),
