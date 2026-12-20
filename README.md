@@ -1,4 +1,4 @@
-# Python 52 Coding Questions
+# Python Coding Practice
 
 ## About This Project
 This project contains 52 Python programming practice questions and their solutions. It was created as part of my Python learning and coding practice journey.
