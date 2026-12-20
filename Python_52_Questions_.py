@@ -91,6 +91,7 @@ class PythonQuestions:
                 second = number
         return second
 
+    # 9. Calculate the sum of digits of a given integer.
     def sum_digits(self, number: int) -> int:
         """Return the sum of the digits of an integer."""
         if not isinstance(number, int) or isinstance(number, bool):
@@ -129,7 +130,7 @@ class PythonQuestions:
             else:
                 counts[char] = 1
         return counts
-
+    # 13. Check whether two given strings are anagrams of each other.
     def are_anagrams(self, first: str, second: str) -> bool:
         """Check whether two strings contain the same alphanumeric characters, ignoring case."""
         if not isinstance(first, str) or not isinstance(second, str):
@@ -293,6 +294,7 @@ class PythonQuestions:
                     nums[j], nums[j + 1] = nums[j + 1], nums[j]
         return nums
 
+    # 27. Merge two sorted lists into one sorted list.
     def merge_sorted_lists(self, first: list, second: list) -> list:
         """Merge two ascending sorted lists into one ascending list."""
         if not isinstance(first, list) or not isinstance(second, list):
@@ -363,6 +365,7 @@ class PythonQuestions:
         total = n * (n + 1) * (2 * n + 1) // 6
         return total
 
+    # 32. Reverse the digits of a given integer while preserving its sign.
     def reverse_integer(self, number: int) -> int:
         """Reverse the digits of an integer while preserving its sign."""
         if not isinstance(number, int) or isinstance(number, bool):
@@ -408,6 +411,7 @@ class PythonQuestions:
         max_length = max(words_count_dict.values())
         return [word for word, length in words_count_dict.items() if length == max_length]
 
+    # 35. Check whether a given number is a power of 2.
     def is_power_of_two(self, n: int):
         """Function to check whether the given number is a power of two."""
         if not isinstance(n, int):
@@ -416,6 +420,7 @@ class PythonQuestions:
             return True, n.bit_length() - 1
         return False, None
 
+    # 36. Flatten a nested list into a single-level list using recursion.
     def flatten_list(self, nested: list) -> list:
         """Flatten nested lists recursively into a single list."""
         if not isinstance(nested, list):
@@ -494,16 +499,19 @@ class PythonQuestions:
         else:
             return (num_list[mid - 1] + num_list[mid]) / 2
 
+    # 41. Sort a dictionary by its values in ascending order.
     def sort_dict_by_value(self, d: dict) -> dict:
         """Return a dictionary whose items are sorted by value."""
         return dict(sorted(d.items(), key=lambda x: x[1]))
 
+    # 42. Calculate the Least Common Multiple (LCM) of two given integers.
     def lcm(self, a: int, b: int) -> int:
         """Calculate the least common multiple of two integers."""
         if a == 0 or b == 0:
             return 0
         return abs(a * b) // self.gcd(a, b)
 
+    # 43. Convert a given binary number into its decimal equivalent.
     def binary_to_decimal(self, binary: str) -> int:
         """Convert a binary string into its decimal integer value."""
         decimal = 0
@@ -513,11 +521,13 @@ class PythonQuestions:
             power += 1
         return decimal
 
+    # 44. Swap two numbers without using a third variable.
     def swap(self, a: int, b: int) -> tuple:
         """Return two values in swapped order."""
         a, b = b, a
         return a, b
 
+    # 45. Find unique common elements present in all three given lists.
     def common_three_lists(self, first: list, second: list, third: list) -> list:
         """Return unique items that appear in all three lists."""
         if not all(isinstance(value, list) for value in (first, second, third)):
@@ -543,6 +553,7 @@ class PythonQuestions:
             result += ch
         return result
 
+    # 47. Find the first character that appears only once in a given string. Return None if no such character exists.
     def first_non_repeating(self, text: str):
         """Return the first character that occurs exactly once, or None."""
         for char in text:
@@ -550,10 +561,12 @@ class PythonQuestions:
                 return char
         return None
 
+    # 48. Check whether a given string contains only digit characters.
     def only_digits(self, text: str) -> bool:
         """Check whether a string contains only digit characters."""
         return text.isdigit()
 
+    # 49. Check whether a given number is an Armstrong number.
     def is_armstrong(self, n: int) -> bool:
         """Check whether a number equals the sum of its digits raised to digit-count power."""
         digits = str(n)
@@ -561,6 +574,7 @@ class PythonQuestions:
         total = sum(int(digit) ** power for digit in digits)
         return total == n
 
+    # 50. Reverse a given list in place using the two-pointer technique without creating an extra list.
     def reverse_list_in_place(self, nums: list) -> list:
         """Reverse the list in place using two pointers and return it."""
         left = 0
@@ -570,6 +584,7 @@ class PythonQuestions:
             left += 1
             right -= 1
         return nums
+    # 51. Check whether all elements of a candidate list appear in the same order within the main list The elements do not need to be consecutive.
 
     def is_subsequence(self, main_list: list, candidate: list) -> bool:
         """Check whether candidate items occur in order within the main list."""
@@ -580,7 +595,7 @@ class PythonQuestions:
                 j += 1
             i += 1
         return j == len(candidate)
-
+    # 52. Generate all possible subsets of a given list, including the empty subset and the original list.
     def all_subsets(self, nums: list) -> list:
         """Generate and return all subsets of the input list."""
         result = [[]]
